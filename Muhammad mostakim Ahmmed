@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>মোস্তাকিম (Mostakim) - অফিশিয়াল প্রোফাইল ও পেজ</title>
+    <meta name="description" content="মোস্তাকিম (Mostakim) - বাড়ি: পাঁচবিবি, জয়পুরহাট। পিতা: আফসার, মাতা: মেহেন্নাকা। ব্যক্তিগত পরিচিতি ও ছবির গ্যালারি।">
+    <meta name="keywords" content="মোস্তাকিম, Mostakim, পাঁচবিবি, জয়পুরহাট, Panchbibi, Joypurhat, আফসার, মেহেন্নাকা">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: #f0f2f5;
+            color: #050505;
+        }
+        /* উপরের নেভিগেশন বার */
+        .navbar {
+            background-color: #ffffff;
+            padding: 12px 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            color: #1877f2;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        /* কভার ও প্রোফাইল সেকশন */
+        .header-section {
+            background-color: #ffffff;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+            padding-bottom: 20px;
+        }
+        .cover-photo {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            background-color: #ddd;
+        }
+        .profile-area {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            padding: 0 25px;
+            margin-top: -60px;
+            gap: 20px;
+        }
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid #ffffff;
+            object-fit: cover;
+            background-color: #eee;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+        .profile-info {
+            flex: 1;
+            min-width: 250px;
+            padding-bottom: 10px;
+        }
+        .profile-info h1 {
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .verified-badge {
+            background-color: #1877f2;
+            color: white;
+            font-size: 13px;
+            padding: 2px 7px;
+            border-radius: 50%;
+        }
+        .stats {
+            color: #65676b;
+            font-weight: 600;
+            font-size: 15px;
+            margin-top: 5px;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            padding-bottom: 15px;
+        }
+        .btn {
+            padding: 8px 18px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background-color: #1877f2;
+            color: white;
+        }
+        .btn-secondary {
+            background-color: #e4e6eb;
+            color: #050505;
+        }
+        /* মূল কন্টেন্ট গ্রিড */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 16px;
+            margin-top: 16px;
+            padding: 0 10px 40px;
+        }
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            .cover-photo {
+                height: 200px;
+            }
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            margin-bottom: 16px;
+        }
+        .card h2 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+        .intro-item {
+            margin-bottom: 12px;
+            font-size: 15px;
+            line-height: 1.5;
+            color: #1c1e21;
+        }
+        .intro-item strong {
+            color: #050505;
+        }
+        /* পোস্ট ডিজাইন */
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .post-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .post-author {
+            font-weight: 600;
+            font-size: 15px;
+        }
+        .post-time {
+            font-size: 12px;
+            color: #65676b;
+        }
+        .post-caption {
+            font-size: 15px;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        .post-img {
+            width: 100%;
+            border-radius: 6px;
+            max-height: 520px;
+            object-fit: cover;
+        }
+        .post-stats {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #ced0d4;
+            color: #65676b;
+            font-size: 14px;
+        }
+        .post-actions {
+            display: flex;
+            justify-content: space-around;
+            padding-top: 8px;
+            color: #65676b;
+            font-weight: 600;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">মোস্তাকিম (Mostakim)</div>
+    <div style="font-size: 14px; color: #65676b;">অফিশিয়াল প্রোফাইল</div>
+</div>
+
+<div class="container">
+    <!-- হেডার ও প্রোফাইল অংশ -->
+    <div class="header-section">
+        <!-- কভার ফটো -->
+        <img src="cover.jpg" alt="মোস্তাকিম কভার ছবি" class="cover-photo">
+        
+        <div class="profile-area">
+            <!-- প্রোফাইল ফটো -->
+            <img src="profile.jpg" alt="মোস্তাকিম প্রোফাইল ছবি" class="profile-pic">
+            
+            <div class="profile-info">
+                <h1>মোস্তাকিম (Mostakim) <span class="verified-badge">✓</span></h1>
+                <div class="stats">৪৪K লাইক • ১৫K ফলোয়ার</div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary">👍 লাইক করা হয়েছে</button>
+                <button class="btn btn-secondary">➕ ফলো করছেন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- মূল তথ্য ও পোস্ট অংশ -->
+    <div class="main-content">
+        <!-- বাম পাশ: ব্যক্তিগত পরিচিতি -->
+        <div>
+            <div class="card">
+                <h2>পরিচিতি (Intro)</h2>
+                <div class="intro-item">👤 <strong>নাম:</strong> মোস্তাকিম (Mostakim)</div>
+                <div class="intro-item">📍 <strong>বাড়ি:</strong> থানা: পাঁচবিবি, জেলা: জয়পুরহাট</div>
+                <div class="intro-item">👨 <strong>পিতার নাম:</strong> আফসার</div>
+                <div class="intro-item">👩 <strong>মাতার নাম:</strong> মেহেন্নাকা</div>
+                <div class="intro-item">👨‍👩‍👧‍👦 <strong>পরিবার:</strong> আমরা ৩ ভাই ও ১ বোন</div>
+                <div class="intro-item">🌐 <strong>অফিশিয়াল পেজ:</strong> ব্যক্তিগত ওয়েবসাইট ও ছবি</div>
+            </div>
+        </div>
+
+        <!-- ডান পাশ: ছবির পোস্টসমূহ -->
+        <div>
+            <!-- পোস্ট ১ -->
+            <div class="card">
+                <div class="post-header">
+                    <img src="profile.jpg" alt="মোস্তাকিম" class="post-avatar">
+                    <div>
+                        <div class="post-author">মোস্তাকিম (Mostakim)</div>
+                        <div class="post-time">পাঁচবিবি, জয়পুরহাট • 🌐</div>
+                    </div>
+                </div>
+                <div class="post-caption">নতুন মুহূর্ত ✨ — মোস্তাকিম, পাঁচবিবি, জয়পুরহাট।</div>
+                <img src="photo1.jpg" alt="মোস্তাকিম ছবি ১" class="post-img">
+                <div class="post-stats">
+                    <span>👍❤️ ১০K লাইক</span>
+                    <span>৪২০ কমেন্ট • ১২৫ শেয়ার</span>
+                </div>
+                <div class="post-actions">
+                    <span>👍 লাইক</span>
+                    <span>💬 কমেন্ট</span>
+                    <span>↗️ শেয়ার</span>
+                </div>
+            </div>
+
+            <!-- পোস্ট ২ -->
+            <div class="card">
+                <div class="post-header">
+                    <img src="profile.jpg" alt="মোস্তাকিম" class="post-avatar">
+                    <div>
+                        <div class="post-author">মোস্তাকিম (Mostakim)</div>
+                        <div class="post-time">জয়পুরহাট • 🌐</div>
+                    </div>
+                </div>
+                <div class="post-caption">প্রকৃতির মাঝে বিকেল বেলা।</div>
+                <img src="photo2.jpg" alt="মোস্তাকিম ছবি ২" class="post-img">
+                <div class="post-stats">
+                    <span>👍❤️ ৪.৫K লাইক</span>
+                    <span>২১০ কমেন্ট • ৬৪ শেয়ার</span>
+                </div>
+                <div class="post-actions">
+                    <span>👍 লাইক</span>
+                    <span>💬 কমেন্ট</span>
+                    <span>↗️ শেয়ার</span>
+                </div>
+            </div>
+
+            <!-- পোস্ট ৩ -->
+            <div class="card">
+                <div class="post-header">
+                    <img src="profile.jpg" alt="মোস্তাকিম" class="post-avatar">
+                    <div>
+                        <div class="post-author">মোস্তাকিম (Mostakim)</div>
+                        <div class="post-time">পাঁচবিবি • 🌐</div>
+                    </div>
+                </div>
+                <div class="post-caption">স্মৃতির পাতায় আরও একটি দিন।</div>
+                <img src="photo3.jpg" alt="মোস্তাকিম ছবি ৩" class="post-img">
+                <div class="post-stats">
+                    <span>👍❤️ ৭.২K লাইক</span>
+                    <span>৩১৫ কমেন্ট • ৯০ শেয়ার</span>
